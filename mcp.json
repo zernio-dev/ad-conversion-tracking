@@ -3,14 +3,7 @@
   "mcpServers": {
     "is-bleeding": {
       "type": "streamable-http",
-      "url": "https://is-bleeding.com/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "none"
-          }
-        }
-      }
+      "url": "https://is-bleeding.com/mcp"
     }
   }
 }
