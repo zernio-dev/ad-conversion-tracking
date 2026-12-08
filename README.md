@@ -26,6 +26,8 @@ skills/ad-conversion-tracking/
   references/recipes-shopify.md          channel apps, custom pixels, order webhooks
   references/recipes-nextjs.md           proxy.ts capture, webhook sender, browser copy
   references/recipes-backend.md          data model and outbox for any stack
+plugin.json                             Agent Plugins manifest (ChatGPT/Codex listing metadata)
+mcp.json                                is-bleeding remote MCP server (conversion tracking report)
 ```
 
 Every field name, endpoint and version in the references was checked against the networks' official documentation, which each file cites. The date of the last check is at the top of each file. APIs change: if something fails, follow the cited link.
@@ -54,6 +56,8 @@ The skill uses [is-bleeding](https://www.npmjs.com/package/is-bleeding), a free,
 ```bash
 npx is-bleeding yourshop.com
 ```
+
+The same check is also a remote MCP server, `https://is-bleeding.com/mcp` (no sign-in). The root `mcp.json` bundles it for clients that load [Agent Plugins](https://agent-plugins.org), such as ChatGPT and Codex.
 
 ## Principles
 
