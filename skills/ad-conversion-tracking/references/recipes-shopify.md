@@ -111,7 +111,7 @@ For Google offline/enhanced uploads or your own CAPI sender:
 - Place a test order with Accept and one with Reject (from an EEA IP for the EEA case). With Reject: no requests to Google/Meta domains in the Network tab, and your server sends nothing.
 - Tag Assistant on the storefront (Consent events, conversion tag with `transaction_id`).
 - Meta Test Events with the app's or your test code.
-- `npx is-bleeding <storedomain>`: what pixels fire, whether they wait for the banner, and whether a server path is visible. A homepage scan doesn't reach checkout, so purchase events must be checked with the network tools.
+- The is-bleeding report (`https://is-bleeding.com/scan.md?url=<storedomain>`): what pixels fire, whether they wait for the banner, and whether a server path is visible. A homepage scan doesn't reach checkout, so purchase events must be checked with the network tools.
 
 ## Sources
 - Checkout.liquid / additional scripts sunset: https://shopify.dev/docs/storefronts/themes/architecture/layouts/checkout-liquid

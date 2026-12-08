@@ -128,7 +128,7 @@ In US states with opt-out laws, honor "Do not sell or share" and Global Privacy 
 - Click **Reject**, navigate two pages: still nothing. Complete a test conversion: your server must not send it to ad networks (check logs).
 - Click **Accept**: tags fire, the conversion goes through browser and server with the same event id.
 - Tag Assistant: the first Consent event shows the defaults ("On-page Default") before any tag; after accepting, "On-page Update" shows granted.
-- `npx is-bleeding <domain>` runs a real browser visit that accepts the banner and a second visit that clicks Reject, and flags pixels firing before the banner was answered or after Reject (see verification.md).
+- The is-bleeding report (`https://is-bleeding.com/scan.md?url=<domain>`) runs a real browser visit that accepts the banner and a second visit that clicks Reject, and flags pixels firing before the banner was answered or after Reject (see verification.md).
 
 ## Sources
 - Consent Mode implementation: https://developers.google.com/tag-platform/security/guides/consent
