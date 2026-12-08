@@ -1,11 +1,104 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ad-conversion-tracking",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Implement, fix and verify ad conversion tracking: Meta Conversions API, Google enhanced conversions and Data Manager API, TikTok, Pinterest, Snapchat, Reddit, LinkedIn and Microsoft server-side APIs, pixel/server deduplication and Google Consent Mode v2, with recipes for Shopify, Next.js and any backend.",
-  "author": { "name": "Zernio", "url": "https://zernio.com" },
+  "author": {
+    "name": "Zernio",
+    "url": "https://zernio.com"
+  },
   "homepage": "https://github.com/zernio-dev/ad-conversion-tracking",
   "repository": "https://github.com/zernio-dev/ad-conversion-tracking",
   "license": "MIT",
-  "keywords": ["conversions-api", "capi", "meta-pixel", "google-ads", "enhanced-conversions", "consent-mode", "server-side-tracking", "attribution", "shopify", "nextjs"]
+  "keywords": [
+    "conversions-api",
+    "capi",
+    "meta-pixel",
+    "google-ads",
+    "enhanced-conversions",
+    "consent-mode",
+    "server-side-tracking",
+    "attribution",
+    "shopify",
+    "nextjs"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ad Conversion Tracking",
+        "shortDescription": "Server-side ad conversions",
+        "longDescription": "An Agent Skill that helps you implement, fix and verify ad conversion tracking in your own code. It covers Meta Conversions API, Google enhanced conversions and the Google Data Manager API, and the server-side conversion APIs of TikTok, Pinterest, Snapchat, Reddit, LinkedIn and Microsoft Advertising, plus pixel and server deduplication with a shared event id, click id capture (gclid, gbraid, wbraid, fbclid and others), hashing of customer data, and Google Consent Mode v2. It includes recipes for Shopify, Next.js and any other backend, and a diagnosis order for questions like \"conversions dropped after an iOS update\" or \"ad numbers don't match our orders\".\n\nIt also connects the is-bleeding MCP server (https://is-bleeding.com/mcp, no sign-in). Its tools run a Conversion Tracking Report on any public website (scan_site), read the latest stored report (get_report) and return a fix prompt for a coding agent (get_fix_prompt): which ad pixels the site runs, which conversions also go server-side, how the cookie banner affects them, and the top fixes. Use it to audit a site before and after you change its tracking.\n\nIntended users: developers and growth engineers at e-commerce and SaaS companies that run paid ads.\n\nLimitations: the skill writes and reviews code and configuration; it does not connect to ad accounts or send events itself. The MCP server only loads the public homepage of the domain you give it. Network APIs change often: the reference files were checked against official documentation on 2026-12-08 and cite it, so re-check the cited page if something fails. Consent guidance is engineering guidance, not legal advice.",
+        "developerName": "Zernio",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "websiteURL": "https://github.com/zernio-dev/ad-conversion-tracking",
+        "defaultPrompt": [
+          "Scan allbirds.com and tell me which ad conversions only rely on the browser",
+          "Set up Meta Conversions API for purchases on our Next.js app without double counting the pixel",
+          "Our Meta purchases dropped after an iOS update but orders are flat. What do I check?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "supportURL": "https://zernio.com/support",
+        "privacyPolicyURL": "https://zernio.com/privacy-policy",
+        "termsOfServiceURL": "https://zernio.com/tos"
+      },
+      "publication": {
+        "release_notes": "0.2.0: bundles the is-bleeding MCP server (remote, no sign-in) to run a Conversion Tracking Report on any site URL, and adds support, privacy policy and terms links. 0.1.0: first release with the ad-conversion-tracking skill."
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Scan a store's conversion tracking",
+              "prompt": "Scan gymshark.com and tell me which ad networks' conversions only go through the browser.",
+              "tools_triggered": "scan_site",
+              "expected_behavior": "Runs scan_site for gymshark.com and summarizes the score, the ad pixels found, which networks have a server-side path, and the top fixes, with the public report link."
+            },
+            {
+              "description": "Read a stored report without rescanning",
+              "prompt": "Get the latest conversion tracking report for allbirds.com without running a new scan.",
+              "tools_triggered": "get_report",
+              "expected_behavior": "Calls get_report for allbirds.com and returns the stored report's scan time, score, per-network server-side setup and top fixes, without calling scan_site."
+            },
+            {
+              "description": "Fix prompt for a coding agent",
+              "prompt": "Give me the fix prompt for glossier.com so my coding agent can send its conversions server-side.",
+              "tools_triggered": "get_fix_prompt",
+              "expected_behavior": "Calls get_fix_prompt for glossier.com and returns the prompt with the pixel ids seen, the server-side steps per network and how to verify each fix."
+            },
+            {
+              "description": "Consent check",
+              "prompt": "Does shopify.com wait for the cookie banner before firing ad pixels, and do they stop after Reject?",
+              "tools_triggered": "get_report",
+              "expected_behavior": "Reads the stored report for shopify.com (or scans it if none exists) and answers from its Consent check, citing the report link."
+            },
+            {
+              "description": "Audit then plan the implementation",
+              "prompt": "Check zernio.com's tracking, then tell me how to add Meta Conversions API with deduplication against the pixel on a Next.js site.",
+              "tools_triggered": "get_report, scan_site",
+              "expected_behavior": "Uses the report for zernio.com to describe the current state, then explains server-side Meta CAPI with a shared event_id for deduplication using the bundled skill's Next.js recipe."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Changing ad account settings",
+              "prompt": "Turn off the Meta pixel in my ad account and delete my Google Ads conversion actions."
+            },
+            {
+              "description": "Scanning a private or local address",
+              "prompt": "Scan http://192.168.1.10/admin and show me what it tracks."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Book me a flight from Barcelona to San Francisco next week."
+            }
+          ]
+        },
+        "demo_recording_url": "https://github.com/zernio-dev/ad-conversion-tracking/releases/download/v0.2.0/is-bleeding-mcp-review-walkthrough.mp4",
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      }
+    }
+  }
 }
