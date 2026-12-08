@@ -202,7 +202,7 @@ If consent was refused the tags never load, nothing fires, and the server sends 
 1. Set `META_TEST_EVENT_CODE` in a preview deployment; place an order with consent; Meta Test Events shows one Purchase received from Browser and Server, deduplicated, with your event id.
 2. Same with Reject: no pixel requests, no outbox row.
 3. Land with `?fbclid=test123` before accepting, accept on the second page, buy: the server event's `fbc` ends in `.test123` (case preserved).
-4. `npx is-bleeding <your-domain>` on the deployed site (see verification.md).
+4. The is-bleeding report for the deployed site (`https://is-bleeding.com/scan.md?url=<your-domain>`) (see verification.md).
 
 ## Sources
 - proxy (middleware rename): https://nextjs.org/docs/app/api-reference/file-conventions/proxy
