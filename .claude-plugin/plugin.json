@@ -1,0 +1,10 @@
+{
+  "name": "ad-conversion-tracking",
+  "description": "Implement, fix and verify ad conversion tracking: Meta Conversions API, Google enhanced conversions and Data Manager API, TikTok, Pinterest, Snapchat, Reddit, LinkedIn and Microsoft server-side APIs, pixel/server deduplication and Google Consent Mode v2, with recipes for Shopify, Next.js and any backend.",
+  "version": "0.1.0",
+  "author": { "name": "Zernio", "url": "https://zernio.com" },
+  "homepage": "https://github.com/zernio-dev/ad-conversion-tracking",
+  "repository": "https://github.com/zernio-dev/ad-conversion-tracking",
+  "license": "MIT",
+  "keywords": ["conversions-api", "capi", "meta-pixel", "google-ads", "enhanced-conversions", "consent-mode", "server-side-tracking", "attribution", "shopify", "nextjs"]
+}

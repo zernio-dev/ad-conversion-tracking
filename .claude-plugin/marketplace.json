@@ -1,0 +1,15 @@
+{
+  "name": "zernio-conversion-tracking",
+  "description": "Zernio's open-source Agent Skills for ad conversion tracking.",
+  "owner": {
+    "name": "Zernio",
+    "url": "https://zernio.com"
+  },
+  "plugins": [
+    {
+      "name": "ad-conversion-tracking",
+      "source": "./",
+      "description": "Ad conversion tracking done right: server-side events, deduplication, click ids and consent for Meta, Google, TikTok, Pinterest, Snapchat, Reddit, LinkedIn and Microsoft."
+    }
+  ]
+}
