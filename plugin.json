@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ad-conversion-tracking",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Implement, fix and verify ad conversion tracking: Meta Conversions API, Google enhanced conversions and Data Manager API, TikTok, Pinterest, Snapchat, Reddit, LinkedIn and Microsoft server-side APIs, pixel/server deduplication and Google Consent Mode v2, with recipes for Shopify, Next.js and any backend.",
   "author": {
     "name": "Zernio",
@@ -44,7 +44,7 @@
         "termsOfServiceURL": "https://zernio.com/tos"
       },
       "publication": {
-        "release_notes": "0.2.0: bundles the is-bleeding MCP server (remote, no sign-in) to run a Conversion Tracking Report on any site URL, and adds support, privacy policy and terms links. 0.1.0: first release with the ad-conversion-tracking skill."
+        "release_notes": "0.2.1: the is-bleeding get_fix_prompt response and the skill no longer link to billing or pricing or mention plans or add-ons; where Zernio is used they say it requires a Zernio account. 0.2.0: bundles the is-bleeding MCP server (remote, no sign-in) to run a Conversion Tracking Report on any site URL, and adds support, privacy policy and terms links. 0.1.0: first release with the ad-conversion-tracking skill."
       },
       "review": {
         "test_cases": {
